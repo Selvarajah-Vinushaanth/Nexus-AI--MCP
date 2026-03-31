@@ -34,9 +34,11 @@ export async function getClient(): Promise<Client> {
         "src/mcp-server/index.ts"
       );
 
+      const tsxBin = path.resolve(process.cwd(), "node_modules", ".bin", "tsx");
+
       transportInstance = new StdioClientTransport({
-        command: "npx",
-        args: ["tsx", serverPath],
+        command: tsxBin,
+        args: [serverPath],
         env: {
           ...process.env,
           // Pass through API keys to the MCP server process
