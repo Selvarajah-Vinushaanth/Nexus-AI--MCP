@@ -34,11 +34,13 @@ export async function getClient(): Promise<Client> {
         "src/mcp-server/index.ts"
       );
 
-      const tsxBin = path.resolve(process.cwd(), "node_modules", ".bin", "tsx");
+      // Resolve the actual tsx CLI file (not the .bin symlink which Vercel doesn't preserve)
+      const tsxDir = path.dirname(require.resolve('tsx/package.json'));
+      const tsxCli = path.join(tsxDir, 'dist', 'cli.mjs');
 
       transportInstance = new StdioClientTransport({
-        command: tsxBin,
-        args: [serverPath],
+        command: process.execPath, // node binary
+        args: [tsxCli, serverPath],
         env: {
           ...process.env,
           // Pass through API keys to the MCP server process

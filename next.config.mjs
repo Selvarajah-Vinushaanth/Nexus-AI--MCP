@@ -2,7 +2,7 @@
 const nextConfig = {
   experimental: {
     outputFileTracingIncludes: {
-      '/api/**': ['./src/mcp-server/**/*'],
+      '/api/**': ['./src/mcp-server/**/*', './node_modules/tsx/**/*', './node_modules/esbuild/**/*'],
     },
   },
 };
