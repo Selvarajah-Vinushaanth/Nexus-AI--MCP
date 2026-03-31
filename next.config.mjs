@@ -1,10 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  experimental: {
-    outputFileTracingIncludes: {
-      '/api/**': ['./src/mcp-server/**/*', './node_modules/tsx/**/*', './node_modules/esbuild/**/*'],
-    },
-  },
-};
+const nextConfig = {};
 
 export default nextConfig;
