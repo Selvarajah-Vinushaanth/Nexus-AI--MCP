@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-slate-700;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-slate-600;
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition-property: background-color, border-color;
+  transition-duration: 150ms;
+}
+
+/* Animated gradient for progress bar */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 2s ease infinite;
+}
+
+/* ── Collapsible sidebar ── */
+.sidebar-panel {
+  width: 288px; /* w-72 = 18rem = 288px */
+  transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  will-change: width, transform;
+}
+
+/* Mobile: slide off-screen */
+@media (max-width: 767px) {
+  .sidebar-panel.sidebar-closed {
+    transform: translateX(-100%);
+  }
+  .sidebar-panel.sidebar-open {
+    transform: translateX(0);
+  }
+}
+
+/* Desktop: collapse width to 0 */
+@media (min-width: 768px) {
+  .sidebar-panel {
+    position: relative;
+    transform: none !important;
+  }
+  .sidebar-panel.sidebar-closed {
+    width: 0;
+    min-width: 0;
+    border-right-width: 0;
+  }
+  .sidebar-panel.sidebar-open {
+    width: 288px;
+  }
+}
